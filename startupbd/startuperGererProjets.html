@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Management</title>
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <style>
+        body {
+            background-color: #f4f4f4;
+        }
+
+        .container {
+            padding-top: 40px;
+            padding-bottom: 40px;
+        }
+
+        .form-control,
+        .btn {
+            border-radius: 0.25rem;
+        }
+
+        .card {
+            margin-top: 20px;
+            box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.1);
+        }
+
+        .card-header {
+            background-color: #4000ff;
+            color: white;
+        }
+
+        .card-body {
+            padding: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+    </style>
+    <script>
+        function getQueryParam(param) {
+            var urlParams = new URLSearchParams(window.location.search);
+            return urlParams.get(param);
+        }
+
+        function setFormActions() {
+            var startuperId = getQueryParam('id'); // Get the 'id' query param
+
+            // If the startuper ID is not present, don't set the action attribute
+            if (!startuperId) {
+                console.error('Startuper ID is not specified in the URL.');
+                return;
+            }
+
+            // Set the action attribute on the listProjects form
+            var listForm = document.getElementById('listProjectsForm');
+            if (listForm) {
+                listForm.action = 'listProjects.php?id=' + startuperId;
+            }
+
+            // Set a hidden input for startuperId in the editProject form
+            var editForm = document.querySelector('form[action="editProject.php"]');
+            if (editForm) {
+                var input = document.createElement('input');
+                input.type = 'hidden';
+                input.name = 'startuperId';
+                input.value = startuperId;
+                editForm.appendChild(input);
+            }
+
+            // Set a hidden input for startuperId in the deleteProject form
+            var deleteForm = document.querySelector('form[action="deleteProject.php"]');
+            if (deleteForm) {
+                var input = document.createElement('input');
+                input.type = 'hidden';
+                input.name = 'startuperId';
+                input.value = startuperId;
+                deleteForm.appendChild(input);
+            }
+        }
+
+        window.onload = setFormActions;
+    </script>
+</head>
+
+<body>
+
+    <div class="container">
+        <h2 class="mb-4 text-center">Manage Your Projects</h2>
+        <div class="row">
+            <div class="col-md-4">
+                <div class="card">
+                    <div class="card-header">List Projects</div>
+                    <div class="card-body">
+                        <p>View all your projects in one place. Click below to see the list of all projects you've
+                            submitted.</p>
+                        <!-- Assign an ID to the form -->
+                        <form id="listProjectsForm" action="listProjects.php" method="post">
+                            <button type="submit" class="btn btn-primary">List Projects</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card">
+                    <div class="card-header">Edit Project</div>
+                    <div class="card-body">
+                        <p>Edit the details of your existing projects. Enter the project ID below to update any
+                            information.</p>
+                        <form action="editProject.php" method="get">
+                            <div class="form-group">
+                                <input type="text" name="projectId" placeholder="Enter Project ID" required
+                                    class="form-control">
+                                <input type="hidden" id="3">
+                            </div>
+                            <button type="submit" class="btn btn-secondary">Edit Project</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card">
+                    <div class="card-header">Delete Project</div>
+                    <div class="card-body">
+                        <p>Delete a project. Please ensure that no shares have been sold before attempting to delete.
+                        </p>
+                        <form action="deleteProject.php" method="post">
+                            <div class="form-group">
+                                <input type="text" name="projectId" placeholder="Enter Project ID to Delete" required
+                                    class="form-control">
+                            </div>
+                            <button type="submit" class="btn btn-danger">Delete Project</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Optional JavaScript -->
+    <!-- jQuery first, then Popper.js, then Bootstrap JS -->
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.9.3/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+
+
+</body>
+
+</html>

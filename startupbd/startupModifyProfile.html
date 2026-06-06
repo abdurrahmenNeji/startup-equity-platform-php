@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modify Startuper Details</title>
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+</head>
+
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-light bg-light">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">Startup Equity Platform</a>
+            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ml-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About Us</a></li>
+                    <li class="nav-item"><a class="nav-link" href="how-it-works.html">How It Works</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                    <li class="nav-item"><a class="nav-link" href="faq.html">FAQ</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-5">
+        <h2 class="display-4 text-center">Modify Your Details</h2>
+        <p class="text-center">Update your startup information as needed.</p>
+
+        <div class="row mt-4">
+            <div class="col-md-8 offset-md-2">
+                <form action="startuperModification.php" id="formulaireInscription" method="post"
+                    enctype="multipart/form-data" onsubmit="return validateForm()">
+                    <!-- Nom et prénom fields -->
+                    <div class="form-group">
+                        <label for="prenom">First Name</label>
+                        <input type="text" class="form-control" id="prenom" name="prenom">
+                    </div>
+                    <div class="form-group">
+                        <label for="nom">Last Name</label>
+                        <input type="text" class="form-control" id="nom" name="nom">
+                    </div>
+
+                    <!-- CIN, Email, and Company Name fields -->
+                    <div class="form-group">
+                        <label for="cin">CIN Number</label>
+                        <input type="text" class="form-control" id="cin" name="cin" placeholder="8-digit CIN"
+                            pattern="\d{8}">
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" class="form-control" id="email" name="email" placeholder="name@example.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="nomEntreprise">Company Name</label>
+                        <input type="text" class="form-control" id="nomEntreprise" name="nomEntreprise">
+                    </div>
+
+                    <!-- Address and Registry Number fields -->
+                    <div class="form-group">
+                        <label for="adresseEntreprise">Company Address</label>
+                        <input type="text" class="form-control" id="adresseEntreprise" name="adresseEntreprise">
+                    </div>
+                    <div class="form-group">
+                        <label for="numeroRegistreCommerce">Registry Number</label>
+                        <input type="text" class="form-control" id="numeroRegistreCommerce"
+                            name="numeroRegistreCommerce" placeholder="One capital letter followed by 10 digits"
+                            pattern="[A-Z]{1}\d{10}">
+                    </div>
+
+                    <!-- Identity photo -->
+                    <div class="form-group">
+                        <label for="photoIdentite">Identity Photo</label>
+                        <input type="file" class="form-control-file" id="photoIdentite" name="photoIdentite">
+                    </div>
+                    <!-- Username and Password fields -->
+                    <div class="form-group">
+                        <label for="nomUtilisateur">Username</label>
+                        <input type="text" class="form-control" id="nomUtilisateur" name="nomUtilisateur">
+                    </div>
+                    <div class="form-group">
+                        <label for="motDePasse">Password</label>
+                        <input type="password" class="form-control" id="motDePasse" name="motDePasse"
+                            placeholder="At least 8 characters ending with $ or #" pattern=".{8,}">
+                    </div>
+
+                    <!-- Submit button -->
+                    <button type="submit" class="btn btn-primary">Update</button>
+                </form>
+            </div>
+        </div>
+
+
+    </div>
+
+    <footer class="bg-light text-center text-lg-start mt-5">
+        <div class="text-center p-3" style="background-color: rgba(0, 0, 0, 0.2);">
+            &copy; Neji Abdurrahmen 2024
+        </div>
+    </footer>
+
+    <!-- JavaScript form validation -->
+    <script>
+        function validateForm() {
+            let cin = document.getElementById('cin').value;
+            if (cin.length > 0 && !cin.match(/^\d{8}$/)) {
+                alert('CIN must be exactly 8 digits.');
+                return false;
+            }
+            return confirm('Are you sure you want to update your details?');
+        }
+    </script>
+
+    <!-- Bootstrap JS, Popper.js, and jQuery -->
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.9.3/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+
+</html>

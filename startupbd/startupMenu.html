@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Espace Startuper</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <style>
+        body {
+            background-color: #f8f9fa;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .navbar-brand {
+            font-weight: bold;
+            font-size: 1.5em;
+        }
+
+        .menu-item {
+            margin-top: 30px;
+        }
+
+        .welcome-message {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 1.4em;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-light bg-light">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">Plateforme de Financement</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h1 class="welcome-message"> <b> Bonjour Startuper, bienvenue sur votre espace dédié! </b></h1>
+    </div>
+
+    <div class="container mt-3">
+        <button onclick="window.location.href='voirStartupProfile.php';">View Profile</button>
+
+        <div class="row">
+            <div class="col-md-4 menu-item">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">Soumettre un Projet</h5>
+                        <p class="card-text">Ajoutez un nouveau projet pour chercher des financements.</p>
+                        <a href="startupSoumettre.html" id="submitProjectLink" class="btn btn-primary">Soumettre</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 menu-item">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">Mon Profil</h5>
+                        <p class="card-text">éditer votre profil.</p>
+                        <a href="startupModifyProfile.html" id="profileLink" class="btn btn-primary">Profil</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 menu-item">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">Gérer Mes Projets</h5>
+                        <p class="card-text">Voir, éditer ou supprimer vos projets existants.</p>
+                        <a href="startuperGererProjets.html" id="manageProjectsLink" class="btn btn-primary">Gérer</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <a href="log-out.php">log out</a>
+
+    <footer class="bg-light text-center text-lg-start mt-5">
+        <div class="text-center p-3" style="background-color: rgba(0, 0, 0, 0.2);">
+            &copy; Neji Abdurrahmen 2024
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS and Popper.js -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
