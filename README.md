@@ -239,46 +239,6 @@ Home page
 → Manage Portfolio
 ```
 
-## Recommended GitHub Upload Method
-
-Before uploading to GitHub, keep the repository clean.
-
-### Recommended `.gitignore`
-
-Create a `.gitignore` file and add:
-
-```gitignore
-# OS / editor files
-.DS_Store
-Thumbs.db
-.vscode/
-.idea/
-
-# Local environment files
-.env
-*.log
-
-# Temporary files
-*.tmp
-*.bak
-
-# Database backups / exports with real data
-*.sql.gz
-*.dump
-```
-
-The project can include `startupbd.sql` because it is required to create the database, but remove any private or real user data before publishing it.
-
-## Important Notes Before Publishing
-
-Before making the repository public, it is recommended to:
-
-- Remove real personal data from `startupbd.sql`.
-- Avoid publishing real passwords or test accounts.
-- Replace plain-text password storage with `password_hash()` and `password_verify()`.
-- Create one shared database connection file instead of repeating credentials in many PHP files.
-- Add stronger session and role checks for protected pages.
-- Use prepared statements consistently in all database queries.
 
 ## Future Improvements
 
@@ -294,4 +254,4 @@ Before making the repository public, it is recommended to:
 
 ## Author
 
-Developed by **Abdurrahmen Neji** as a web development academic project.
+Developed by **Abdurrahmen Neji** as a web development academic project in 2nd year of business computing.
